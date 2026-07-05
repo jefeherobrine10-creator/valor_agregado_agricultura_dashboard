@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Gregory Santamaria Salinas y Zadkiel Cascante Ureña">
+
+<title>Valor agregado de la agricultura, silvicultura y pesca (% del PIB)</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-7bdf1c8e8f98638fa310f44532f0922b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-dark-7bdf1c8e8f98638fa310f44532f0922b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-7bdf1c8e8f98638fa310f44532f0922b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="index_files/libs/quarto-dashboard/quarto-dashboard.js"></script>
+<script src="index_files/libs/quarto-dashboard/stickythead.js"></script>
+
+
+
+<script src="index_files/libs/quarto-dashboard/web-components.js" type="module"></script>
+<script src="index_files/libs/quarto-dashboard/components.js"></script>
+
+<link href="index_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="index_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="index_files/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+
+<link href="index_files/libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+
+<script src="index_files/libs/leaflet-1.3.1/leaflet.js"></script>
+
+<link href="index_files/libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+
+<script src="index_files/libs/proj4-2.6.2/proj4.min.js"></script>
+
+<script src="index_files/libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
+
+<link href="index_files/libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+
+<script src="index_files/libs/leaflet-binding-2.2.3/leaflet.js"></script>
+
+<script src="index_files/libs/leaflet-providers-3.0.0/leaflet-providers.js"></script>
+
+<script src="index_files/libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script>
+
+<script src="index_files/libs/plotly-binding-4.12.0/plotly.js"></script>
+
+<script src="index_files/libs/typedarray-0.1/typedarray.min.js"></script>
+
+<link href="index_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="index_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+<link href="index_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="index_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+<link href="index_files/libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+
+<script src="index_files/libs/datatables-binding-0.34.0/datatables.js"></script>
+
+<link href="index_files/libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+
+<link href="index_files/libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+
+<script src="index_files/libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+
+<script src="index_files/libs/jszip-1.13.6/jszip.min.js"></script>
+
+<link href="index_files/libs/dt-ext-buttons-1.13.6/css/buttons.dataTables.min.css" rel="stylesheet">
+
+<script src="index_files/libs/dt-ext-buttons-1.13.6/js/dataTables.buttons.min.js"></script>
+
+<script src="index_files/libs/dt-ext-buttons-1.13.6/js/buttons.html5.min.js"></script>
+
+<script src="index_files/libs/dt-ext-buttons-1.13.6/js/buttons.colVis.min.js"></script>
+
+<script src="index_files/libs/dt-ext-buttons-1.13.6/js/buttons.print.min.js"></script>
+
+<link href="index_files/libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+
+<script src="index_files/libs/nouislider-7.0.10/jquery.nouislider.min.js"></script>
+
+<link href="index_files/libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+
+<script src="index_files/libs/selectize-0.12.0/selectize.min.js"></script>
+
+
+
+</head>
+
+<body class="quarto-dashboard dashboard-fill fullcontent quarto-light">
+
+<header id="quarto-dashboard-header">
+<nav class="navbar navbar-expand-md slim" data-bs-theme="dark">
+  <div class="navbar-container container-fluid">
+    <button class="navbar-toggler hidden" type="button" data-bs-toggle="collapse" data-bs-target="#dashboard-collapse" aria-controls="dashboard-collapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>    
+
+
+    <div class="navbar-brand-container">
+
+
+      <div class="navbar-title">
+        <div class="navbar-title-text"><a href="#">Valor agregado de la agricultura, silvicultura y pesca (% del PIB)</a></div>
+        
+        <div class="navbar-author">Gregory Santamaria Salinas y Zadkiel Cascante Ureña</div>
+      </div>
+    </div>
+<div class="quarto-dashboard-links"><a class="quarto-dashboard-link" href="https://github.com/jefeherobrine10-creator"><i class="bi bi-github"></i></a></div></div>
+</nav>
+</header>
+<div class="page-layout-custom quarto-dashboard-content bslib-gap-spacing html-fill-container bslib-page-fill">  
+
+<div class="bslib-grid-item html-fill-item bslib-grid" data-layout="fill" style="display: grid; grid-template-rows: minmax(3em, 25fr) minmax(3em, 50fr) minmax(3em, 25fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card valuebox cell bslib-card html-fill-container bslib-value-box bg-info showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
+<div class="card-body html-fill-item html-fill-container">
+<div class="html-fill-item html-fill-container value-box-grid">
+<div class="value-box-showcase html-fill-item html-fill-container">
+
+<i class="bi bi-calculator"></i></div>
+<div class="value-box-area">
+<p class="value-box-title">
+PROMEDIO GLOBAL
+</p>
+<p class="value-box-value">
+10.37%
+</p>
+</div>
+</div>
+</div>
+<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card valuebox cell bslib-card html-fill-container bslib-value-box bg-success showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
+<div class="card-body html-fill-item html-fill-container">
+<div class="html-fill-item html-fill-container value-box-grid">
+<div class="value-box-showcase html-fill-item html-fill-container">
+
+<i class="bi bi-graph-up"></i></div>
+<div class="value-box-area">
+<p class="value-box-title">
+VALOR MÁXIMO
+</p>
+<p class="value-box-value">
+47.59%
+</p>
+</div>
+</div>
+</div>
+<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card valuebox cell bslib-card html-fill-container bslib-value-box bg-danger showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
+<div class="card-body html-fill-item html-fill-container">
+<div class="html-fill-item html-fill-container value-box-grid">
+<div class="value-box-showcase html-fill-item html-fill-container">
+
+<i class="bi bi-graph-down"></i></div>
+<div class="value-box-area">
+<p class="value-box-title">
+VALOR MÍNIMO
+</p>
+<p class="value-box-value">
+0.02%
+</p>
+</div>
+</div>
+</div>
+<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card tabset bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header dashboard-card-no-title bslib-navs-card-title">
+
+<ul class="nav nav-tabs card-header-tabs" role="tablist" data-tabsetid="card-tabset-4"><li class="nav-item" role="presentation"><a href="#card-tabset-4-1" role="tab" data-toggle="tab" data-bs-toggle="tab" data-value="Tab 1" aria-selected="true" class="nav-link active">Tab 1</a></li></ul></div>
+
+<div class="tab-content html-fill-item html-fill-container" data-tabset-id="card-tabset-4"><div class="tab-pane active show html-fill-item html-fill-container" role="tabpanel" id="card-tabset-4-1"><div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="leaflet html-widget html-fill-item html-fill-container" id="htmlwidget-814cfed52f4b20e92ed3" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-814cfed52f4b20e92ed3">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["CartoDB.Positron",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircles","args":[9.748900000000001,-84.09999999999999,40000,null,null,{"interactive":true,"className":"","stroke":true,"color":"forestgreen","weight":5,"opacity":0.5,"fill":true,"fillColor":"forestgreen","fillOpacity":0.5},"<b>País:<\/b> Costa Rica<br><b>Año:<\/b> 2025<br><b>Valor Agregado:<\/b> 3.37% del PIB",null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null,null]}],"setView":[[9.748900000000001,-84.09999999999999],7,[]],"limits":{"lat":[9.748900000000001,9.748900000000001],"lng":[-84.09999999999999,-84.09999999999999]}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div></div></div><bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card tabset bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header dashboard-card-no-title bslib-navs-card-title">
+
+<ul class="nav nav-tabs card-header-tabs" role="tablist" data-tabsetid="card-tabset-5"><li class="nav-item" role="presentation"><a href="#card-tabset-5-1" role="tab" data-toggle="tab" data-bs-toggle="tab" data-value="Tab 1" aria-selected="true" class="nav-link active">Tab 1</a></li><li class="nav-item" role="presentation"><a href="#card-tabset-5-2" role="tab" data-toggle="tab" data-bs-toggle="tab" data-value="Tab 2" aria-selected="false" class="nav-link">Tab 2</a></li></ul></div>
+
+
+<div class="tab-content html-fill-item html-fill-container" data-tabset-id="card-tabset-5"><div class="tab-pane active show html-fill-item html-fill-container" role="tabpanel" id="card-tabset-5-1"><div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-3ed9b1a4e0461008898e" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-3ed9b1a4e0461008898e">{"x":{"data":[{"orientation":"h","width":[0.89999999999999858,0.89999999999999858,0.89999999999999947,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000013,0.89999999999999991],"base":[0,0,0,0,0,0,0,0,0,0],"x":[47.589019898774403,40.628600998915601,36.5776219773036,36.336656408077502,34.289723106362999,33.019583527097197,32.818614700971899,32.6538305659641,31.292482704709201,30.031262452681698],"y":[10,9,8,7,6,5,4,3,2,1],"text":["País: Niger<br />Valor: 47.59%","País: Guinea-Bissau<br />Valor: 40.63%","País: Comoros<br />Valor: 36.58%","País: Chad<br />Valor: 36.34%","País: Burundi<br />Valor: 34.29%","País: Mali<br />Valor: 33.02%","País: Ethiopia<br />Valor: 32.82%","País: Liberia<br />Valor: 32.65%","País: Guinea<br />Valor: 31.29%","País: Malawi<br />Valor: 30.03%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(34,139,34,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":101.55251141552516},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Top 10 Países con Mayor Valor Agregado (2025)","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-2.3794509949387201,49.968470893713125],"tickmode":"array","ticktext":["0","10","20","30","40"],"tickvals":[0,10,20,30,40],"categoryorder":"array","categoryarray":["0","10","20","30","40"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"% del PIB","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,10.6],"tickmode":"array","ticktext":["Malawi","Guinea","Liberia","Ethiopia","Mali","Burundi","Chad","Comoros","Guinea-Bissau","Niger"],"tickvals":[1,2,3,4,5,6.0000000000000009,7,8,9,10],"categoryorder":"array","categoryarray":["Malawi","Guinea","Liberia","Ethiopia","Mali","Burundi","Chad","Comoros","Guinea-Bissau","Niger"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"País","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"122006a736ecb":{"x":{},"y":{},"text":{},"type":"bar"}},"cur_data":"122006a736ecb","visdat":{"122006a736ecb":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div></div><div class="tab-pane html-fill-item html-fill-container" role="tabpanel" id="card-tabset-5-2"><div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-a3ecf4a1f164bb49bae5" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-a3ecf4a1f164bb49bae5">{"x":{"visdat":{"122005ad6ad3":["function () ","plotlyVisDat"]},"cur_data":"122005ad6ad3","attrs":{"122005ad6ad3":{"x":{},"nbinsx":25,"hovertemplate":"<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"histogram"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"Distribución mundial (2025)"},"xaxis":{"domain":[0,1],"automargin":true,"title":"% del PIB"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Frecuencia (Número de países)"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[15.4172954728674,21.929792808536501,25.240985388814298,14.7972607481894,0.48402929281010598,5.9454533759516597,5.5326538807129904,7.93468177320685,1.4857923090448,2.2665827484789798,1.25694809585953,5.9252172835298298,34.289723106362999,0.73016951465175395,22.919158639889801,19.942941076790799,11.4240222467121,2.47498607309854,0.240579157170771,4.3559010215499603,6.8992797548529197,6.0862169556517101,1.1813657094328101,13.680676020639201,1.78116253805865,27.607251549225801,2.4361721573861099,0.64462432884824705,3.4529075438722301,6.6586907060180396,16.7636825512357,16.8466307383509,8.9298651404635692,10.1087564987465,9.9457643026087599,36.5776219773036,5.0371510386314302,3.36580665096026,1.1154125331361699,1.9498268674913399,0.87142694148204303,2.27199545061851,12.103335004758399,1.1693800544141399,4.6027191760655004,14.5120041000651,7.4246430642786798,10.7326427853654,5.5285808473263396,6.2202270864611799,1.9951687188404299,9.7029548224686692,16.551922508573998,1.54642663375045,2.6823309340237298,1.64687016798416,32.818614700971899,1.63071467757896,2.6107566739138202,14.0457735369585,1.4031757602359201,24.1626902958484,6.7523253557949197,0.63996347201401604,5.1817093546612902,21.275863441712801,31.292482704709201,23.8473230703528,40.628600998915601,3.2067864974891398,3.5703052168837002,2.53973352148124,9.5517829805014198,7.7343825223582199,13.319283394753199,21.222464660618598,2.83194407098682,15.807212725807901,2.6539976987222098,7.63224178283693,8.4547026429701901,19.5647944983358,20.300122883534101,13.0995463199278,19.2349209919111,16.234248391012901,1.0570567603693399,10.5944482254371,3.41368848141125,3.6541517077872898,2.06549575303668,8.7430365789480202,5.5616936739468796,3.7437914177142,23.1599874772131,7.9994357387263904,16.110682827529601,1.2896300723832701,1.46427275259293,0.53051612627494504,7.3172568894298697,16.617584404576402,32.6538305659641,1.5008350504277199,1.6577435725837899,6.7997807517951996,20.393358353622599,27.232680454873002,8.3624716601766202,17.755892324111599,9.0914772284633596,6.4859463921108702,5.8853475398308204,2.2714975005111699,0.23221227240072401,4.0095997344873,10.5468998514808,7.3763240254824796,21.702530751089,4.5907937825300396,6.7726834201896198,3.88408341898948,8.8087910430216301,5.9768963800140504,33.019583527097197,0.46913399410836099,25.300000000000001,13.986676936917799,3.3668899806022998,8.9388327864566097,25.570048653436,19.952693799833099,4.6163264756932803,30.031262452681698,8.2158916957077999,6.9891318844770396,47.589019898774403,22.9790557916205,14.4770158430143,1.6832307721004101,1.6420039843063601,21.557813795737601,2.8083267108449999,2.93450756380612,23.0212949096389,2.6182090720364002,8.5917098442668998,2.4536660152387899,19.296286984253101,0.685792994219519,1.9601491347698401,11.641125207277,0.30600137388372001,3.00114031225865,3.0573575254133898,20.303678580848199,15.598875387112599,2.5899565128047501,29.357093962969401,17.0838912567949,0.024622268562074699,29.5399786679525,4.4028145279067799,3.28500130429995,17.9233881292351,17.9068584727972,3.6907017408654199,12.190234736819299,1.59299327980239,1.6341541745149499,1.5033091888800101,6.40805505607032,2.6059743954480799,36.336656408077502,7.4121233870025502,4.2119687304006899,20.325894986342199,8.7468928716046008,12.3560088049428,7.0534874383230797,14.0580796861714,15.598875387112599,17.9068584727972,10.2934775669857,5.2095119675000401,22.909477589481199,26.132541626998801,7.57270528442222,6.8749822516268697,6.3800077320061996,16.5595763193311,3.4366055885043201,11.644030132697599,4.0100459595456597,9.0895376966201997,7.3615616763408802,2.8276326705397201,4.10574926168725,9.4719793670030406],"nbinsx":25,"hovertemplate":["<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>","<b>Valor:<\/b> %{x:.2f}%<br> <b>Frecuencia:<\/b> %{y} <extra><\/extra>"],"type":"histogram","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div></div></div><bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 60fr) minmax(3em, 40fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card cell bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-31523bc6cb986b2c88b2" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-31523bc6cb986b2c88b2">{"x":{"visdat":{"122001dfc3bfc":["function () ","plotlyVisDat"]},"cur_data":"122001dfc3bfc","attrs":{"122001dfc3bfc":{"x":{},"y":{},"mode":"lines+markers","line":{"color":"darkgreen"},"marker":{"color":"darkgreen"},"hovertemplate":"<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"Costa Rica: Evolución del Valor Agregado (% del PIB)"},"xaxis":{"domain":[0,1],"automargin":true,"title":"Año"},"yaxis":{"domain":[0,1],"automargin":true,"title":"% del PIB"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[1960,1961,1962,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[26.3520345148027,25.8662417279319,25.826896902416799,24.4638946637807,24.569034469371498,23.520426446713699,23.1811409001558,23.200759118652599,23.278132585837501,23.1499651097207,22.519734003210498,20.424548988001199,20.094208719783801,20.227505114662801,19.419327159509699,20.338478870895301,20.3761922265859,21.885480102797899,20.413726289312201,18.501404936883599,17.804639136256998,23.0190514369806,24.494718913639399,21.997463538363998,21.207906955915199,18.8666318377444,20.897739591279599,18.070637752896499,17.948646834187901,17.220393852514199,15.78742116015,11.9445528075283,11.9001449669286,11.828232038992001,12.319965816795801,12.7581293940096,12.102494198024701,12.5030924560432,12.618969454862601,11.109693413368101,9.2488227651718908,8.3795359591190408,8.4277505819274605,8.8400783669011709,8.85240860590112,8.6222364609325002,8.4298279906176692,7.9153107696781797,6.9769607327476404,7.0496294547673601,6.4851894382886597,5.5998720023654203,5.1308417544144502,4.7833510255718696,4.8878839587591596,4.7491102728636898,4.9143559297049197,4.6997762832267602,4.4732508310470704,4.18025788974533,4.3157986914670801,4.3455871118546696,4.0295214118005402,3.7332644231078298,3.42503373726182,3.36580665096026],"mode":"lines+markers","line":{"color":"darkgreen"},"marker":{"color":"darkgreen","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>","<b>Año:<\/b> %{x}<br> <b>Valor:<\/b> %{y:.2f}% del PIB <extra><\/extra>"],"type":"scatter","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div><div class="bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card cell bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="datatables html-widget html-fill-item html-fill-container" id="htmlwidget-8185d8d81c22e6f8c206" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-8185d8d81c22e6f8c206">{"x":{"filter":"top","vertical":false,"filterHTML":"<tr>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"0.024622268562074\" data-max=\"47.5890198987744\" data-scale=\"15\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n<\/tr>","extensions":["Buttons"],"data":[["Niger","Guinea-Bissau","Comoros","Chad","Burundi","Mali","Ethiopia","Liberia","Guinea","Malawi","Sierra Leone","Sudan","Central African Republic","Low income","Uganda","Mozambique","Myanmar","Angola","Micronesia, Fed. Sts.","Gambia, The","Kenya","Pakistan","Nigeria","Benin","Tanzania","Africa Western and Central","Madagascar","Nepal","Ghana","Heavily indebted poor countries (HIPC)","Least developed countries: UN classification","Togo","Rwanda","IDA blend","Mauritania","Burkina Faso","IDA total","Pre-demographic dividend","IDA only","Sub-Saharan Africa (excluding high income)","Sub-Saharan Africa","Sub-Saharan Africa (IDA &amp; IBRD countries)","Lower middle income","Senegal","Cameroon","Cote d'Ivoire","Lao PDR","Uzbekistan","Egypt, Arab Rep.","India","Cambodia","Haiti","South Asia","South Asia (IDA &amp; IBRD)","Africa Eastern and Southern","Albania","Algeria","Nicaragua","Middle East, North Africa, Afghanistan &amp; Pakistan (IDA &amp; IBRD)","Fiji","Middle East, North Africa, Afghanistan &amp; Pakistan (excluding high income)","Bhutan","Honduras","Indonesia","Turkmenistan","Sao Tome and Principe","Dominica","Viet Nam","Paraguay","Bangladesh","Early-demographic dividend","Iran, Islamic Rep.","Morocco","Tunisia","Congo, Rep.","Colombia","Ecuador","Guatemala","Zimbabwe","Low &amp; middle income","Samoa","Mongolia","Congo, Dem. Rep.","Middle income","Thailand","Jamaica","Philippines","IDA &amp; IBRD total","Sri Lanka","Malaysia","Kyrgyz Republic","Armenia","Guyana","IBRD only","Ukraine","East Asia &amp; Pacific (excluding high income)","East Asia &amp; Pacific (IDA &amp; IBRD countries)","Moldova","Kosovo","Latin America &amp; Caribbean (excluding high income)","Latin America &amp; the Caribbean (IDA &amp; IBRD countries)","Namibia","Belarus","Upper middle income","Latin America &amp; Caribbean","Middle East, North Africa, Afghanistan &amp; Pakistan","Gabon","China","Lesotho","Eswatini","Uruguay","Europe &amp; Central Asia (excluding high income)","Brazil","North Macedonia","Arab World","Azerbaijan","Late-demographic dividend","Jordan","Argentina","East Asia &amp; Pacific","Turkiye","Georgia","Cabo Verde","Mauritius","Dominican Republic","Maldives","El Salvador","Bosnia and Herzegovina","Europe &amp; Central Asia (IDA &amp; IBRD countries)","Zambia","World","Latvia","Mexico","Kazakhstan","Small states","Iceland","Greece","Chile","St. Vincent and the Grenadines","Iraq","Montenegro","Costa Rica","Serbia","Equatorial Guinea","Russian Federation","Romania","Other small states","Croatia","South Africa","Oman","Spain","Hungary","Panama","Finland","Seychelles","Saudi Arabia","Grenada","Bulgaria","Poland","Central Europe and the Baltics","Djibouti","Lithuania","Australia","Italy","Europe &amp; Central Asia","Portugal","Czechia","Botswana","Netherlands","St. Lucia","Estonia","Norway","Slovenia","European Union","Slovak Republic","Euro area","Sweden","Libya","Antigua and Barbuda","Korea, Rep.","France","St. Kitts and Nevis","Austria","Brunei Darussalam","Denmark","Cyprus","Ireland","Germany","Belgium","Puerto Rico (US)","Switzerland","United Kingdom","Kuwait","Andorra","Malta","Qatar","Bahrain","Luxembourg","Singapore"],["NER","GNB","COM","TCD","BDI","MLI","ETH","LBR","GIN","MWI","SLE","SDN","CAF","LIC","UGA","MOZ","MMR","AGO","FSM","GMB","KEN","PAK","NGA","BEN","TZA","AFW","MDG","NPL","GHA","HPC","LDC","TGO","RWA","IDB","MRT","BFA","IDA","PRE","IDX","SSA","SSF","TSS","LMC","SEN","CMR","CIV","LAO","UZB","EGY","IND","KHM","HTI","SAS","TSA","AFE","ALB","DZA","NIC","TMN","FJI","MNA","BTN","HND","IDN","TKM","STP","DMA","VNM","PRY","BGD","EAR","IRN","MAR","TUN","COG","COL","ECU","GTM","ZWE","LMY","WSM","MNG","COD","MIC","THA","JAM","PHL","IBT","LKA","MYS","KGZ","ARM","GUY","IBD","UKR","EAP","TEA","MDA","XKX","LAC","TLA","NAM","BLR","UMC","LCN","MEA","GAB","CHN","LSO","SWZ","URY","ECA","BRA","MKD","ARB","AZE","LTE","JOR","ARG","EAS","TUR","GEO","CPV","MUS","DOM","MDV","SLV","BIH","TEC","ZMB","WLD","LVA","MEX","KAZ","SST","ISL","GRC","CHL","VCT","IRQ","MNE","CRI","SRB","GNQ","RUS","ROU","OSS","HRV","ZAF","OMN","ESP","HUN","PAN","FIN","SYC","SAU","GRD","BGR","POL","CEB","DJI","LTU","AUS","ITA","ECS","PRT","CZE","BWA","NLD","LCA","EST","NOR","SVN","EUU","SVK","EMU","SWE","LBY","ATG","KOR","FRA","KNA","AUT","BRN","DNK","CYP","IRL","DEU","BEL","PRI","CHE","GBR","KWT","AND","MLT","QAT","BHR","LUX","SGP"],[47.5890198987744,40.6286009989156,36.5776219773036,36.3366564080775,34.289723106363,33.0195835270972,32.8186147009719,32.6538305659641,31.2924827047092,30.0312624526817,29.5399786679525,29.3570939629694,27.6072515492258,27.232680454873,26.1325416269988,25.570048653436,25.3,25.2409853888143,24.1626902958484,23.8473230703528,23.1599874772131,23.0212949096389,22.9790557916205,22.9191586398898,22.9094775894812,21.9297928085365,21.702530751089,21.5578137957376,21.2758634417128,21.2224646606186,20.3933583536226,20.3258949863422,20.3036785808482,20.3001228835341,19.9526937998331,19.9429410767908,19.5647944983358,19.2962869842531,19.2349209919111,17.9233881292351,17.9068584727972,17.9068584727972,17.7558923241116,17.0838912567949,16.8466307383509,16.7636825512357,16.6175844045764,16.5595763193311,16.551922508574,16.2342483910129,16.1106828275296,15.8072127258079,15.5988753871126,15.5988753871126,15.4172954728674,14.7972607481894,14.5120041000651,14.4770158430143,14.0580796861714,14.0457735369585,13.9866769369178,13.6806760206392,13.3192833947532,13.0995463199278,12.3560088049428,12.1902347368193,12.1033350047584,11.6440301326976,11.641125207277,11.4240222467121,10.7326427853654,10.5944482254371,10.5468998514808,10.2934775669857,10.1087564987465,9.94576430260876,9.702954822468669,9.55178298050142,9.471979367003041,9.09147722846336,9.0895376966202,8.93883278645661,8.929865140463569,8.80879104302163,8.746892871604601,8.74303657894802,8.5917098442669,8.45470264297019,8.36247166017662,8.2158916957078,7.99943573872639,7.93468177320685,7.73438252235822,7.63224178283693,7.57270528442222,7.42464306427868,7.41212338700255,7.37632402548248,7.36156167634088,7.31725688942987,7.05348743832308,6.98913188447704,6.89927975485292,6.87498225162687,6.7997807517952,6.77268342018962,6.75232535579492,6.65869070601804,6.48594639211087,6.40805505607032,6.3800077320062,6.22022708646118,6.08621695565171,5.97689638001405,5.94545337595166,5.92521728352983,5.88534753983082,5.56169367394688,5.53265388071299,5.52858084732634,5.20951196750004,5.18170935466129,5.03715103863143,4.61632647569328,4.6027191760655,4.59079378253004,4.40281452790678,4.35590102154996,4.21196873040069,4.10574926168725,4.01004595954566,4.0095997344873,3.88408341898948,3.7437914177142,3.69070174086542,3.65415170778729,3.5703052168837,3.45290754387223,3.43660558850432,3.41368848141125,3.3668899806023,3.36580665096026,3.28500130429995,3.20678649748914,3.05735752541339,3.00114031225865,2.93450756380612,2.83194407098682,2.82763267053972,2.808326710845,2.68233093402373,2.65399769872221,2.6182090720364,2.61075667391382,2.60597439544808,2.58995651280475,2.53973352148124,2.47498607309854,2.45366601523879,2.43617215738611,2.27199545061851,2.27149750051117,2.26658274847898,2.06549575303668,1.99516871884043,1.96014913476984,1.94982686749134,1.78116253805865,1.68323077210041,1.65774357258379,1.64687016798416,1.64200398430636,1.63415417451495,1.63071467757896,1.59299327980239,1.54642663375045,1.50330918888001,1.50083505042772,1.4857923090448,1.46427275259293,1.40317576023592,1.28963007238327,1.25694809585953,1.18136570943281,1.16938005441414,1.11541253313617,1.05705676036934,0.871426941482043,0.7301695146517539,0.685792994219519,0.6446243288482471,0.639963472014016,0.530516126274945,0.484029292810106,0.469133994108361,0.30600137388372,0.240579157170771,0.232212272400724,0.0246222685620747]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>País<\/th>\n      <th>Código<\/th>\n      <th>Indicador<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"bPaginate":false,"dom":"Bfrtip","language":{"info":"Showing _TOTAL_ entries"},"pageLength":15,"scrollX":true,"buttons":["copy","csv","excel","print"],"columnDefs":[{"className":"dt-right","targets":2},{"name":"País","targets":0},{"name":"Código","targets":1},{"name":"Indicador","targets":2}],"order":[],"autoWidth":false,"orderClasses":false,"orderCellsTop":true,"lengthMenu":[10,15,25,50,100]}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden">
+
+</div>
+</div>
+</div>
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /container fluid -->
+
+<script type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (_event) {
+  if (window.bslib.Card) {
+    window.bslib.Card.initializeAllCards();
+  }
+}); 
+</script>
+  
+
+
+
+</body></html>

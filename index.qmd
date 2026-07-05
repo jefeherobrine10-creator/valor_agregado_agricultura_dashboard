@@ -1,0 +1,312 @@
+---
+title: "Valor agregado de la agricultura, silvicultura y pesca (% del PIB)"
+author: "Gregory Santamaria Salinas y Zadkiel Cascante Ureña"
+format:
+ dashboard:
+    orientation: rows
+    nav-buttons:
+      - icon: github
+        href: https://github.com/jefeherobrine10-creator
+lang: es
+theme: flatly
+---
+
+```{r}
+#| label: cargar-paquetes
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(sf)
+library(plotly)
+library(DT)
+library(leaflet)
+library(leaflet.extras)
+
+```
+
+```{r}
+#| label: carga-y-conversion-datos
+#| message: false
+#| warning: false
+
+# Lectura del archivo
+
+valor_agregado <- read_csv(
+  "valor_agregado.csv",
+  skip = 4,
+  show_col_types = FALSE
+)
+
+# Quitamos columnas completamente vacías manteniendo los nombres originales
+valor_agregado <- valor_agregado |>
+  select(where(~ !all(is.na(.))))
+
+# Conversión a formato largo
+
+datos <- valor_agregado |>
+  pivot_longer(
+    cols = matches("^\\d{4}$"), # Busca las columnas que sean años puros (ej: 2020)
+    names_to = "anio",
+    values_to = "valor"
+  ) |>
+  mutate(
+    anio = as.integer(anio),
+    valor = as.numeric(valor)
+  ) |>
+  filter(!is.na(valor))
+
+# Filtramos por el código del indicador
+datos <- datos |>
+  filter(`Indicator Code` == "NV.AGR.TOTL.ZS")
+
+# Datos del último año
+
+ultimo_anio <- max(datos$anio)
+
+datos_actuales <- datos |>
+  filter(anio == ultimo_anio)
+
+# Estadísticas
+
+total_paises <- n_distinct(datos_actuales$`Country Name`)
+
+promedio_global <- mean(
+  datos_actuales$valor,
+  na.rm = TRUE
+)
+
+pais_maximo <- datos_actuales |>
+  arrange(desc(valor)) |>
+  slice(1)
+
+pais_minimo <- datos_actuales |>
+  arrange(valor) |>
+  slice(1)
+
+valor_maximo <- round(
+  pais_maximo$valor,
+  2
+)
+
+valor_minimo <- round(
+  pais_minimo$valor,
+  2
+)
+
+nombre_pais_maximo <- pais_maximo$`Country Name`
+
+nombre_pais_minimo <- pais_minimo$`Country Name`
+
+# Ranking
+
+top10 <- datos_actuales |>
+  arrange(desc(valor)) |>
+  slice_head(n = 10)
+
+# Serie temporal Costa Rica
+
+costa_rica <- datos |>
+  filter(`Country Name` == "Costa Rica")
+```
+
+## Row {height="25%"}
+
+```{r}
+#| content: valuebox
+#| title: "PROMEDIO GLOBAL"
+#| icon: calculator
+#| color: info
+
+list( 
+  value = paste0(round(promedio_global,2), "%"),
+subtitle = "del PIB"
+)
+```
+
+```{r}
+#| content: valuebox
+#| title: "VALOR MÁXIMO"
+#| icon: graph-up
+#| color: success
+
+list(
+  value = paste0(valor_maximo,"%"),
+  subtitle = nombre_pais_maximo
+)
+```
+
+```{r}
+#| content: valuebox
+#| title: "VALOR MÍNIMO"
+#| icon: graph-down
+#| color: danger
+
+list(
+  value = paste0(valor_minimo,"%"),
+  subtitle = nombre_pais_minimo
+)
+```
+
+## Row {heigth=45%}
+
+### Column {width=60% .tabset}
+
+```{r}
+#| label: mapa-costa-rica
+#| message: false
+#| warning: false
+
+# 1. Extraer el valor exacto del último año para Costa Rica desde los datos reales
+cr_datos_actuales <- datos_actuales |> 
+  filter(`Country Name` == "Costa Rica")
+
+valor_cr <- round(cr_datos_actuales$valor, 2)
+
+# 2. Generar el mapa enfocado en Costa Rica usando coordenadas reales estándar de ubicación
+leaflet() |>
+  addProviderTiles(providers$CartoDB.Positron) |>
+  setView(lng = -84.1, lat = 9.7489, zoom = 7) |> # Centrado en el territorio nacional
+  addCircles(
+    lng = -84.1, 
+    lat = 9.7489, 
+    radius = 40000, # Tamaño visual del círculo sobre el país
+    color = "forestgreen",
+    fillColor = "forestgreen",
+    fillOpacity = 0.5,
+    popup = paste0(
+      "<b>País:</b> Costa Rica<br>",
+      "<b>Año:</b> ", ultimo_anio, "<br>",
+      "<b>Valor Agregado:</b> ", valor_cr, "% del PIB"
+    )
+  )
+```
+
+### Column {width=40%, .tabset}
+
+```{r}
+#| label: grafico-top10
+#| message: false
+#| warning: false
+
+# Creamos el gráfico estático con ggplot
+grafico_top10 <- ggplot(
+  top10, 
+  aes(
+    x = reorder(`Country Name`, valor), 
+    y = valor,
+    text = paste0("País: ", `Country Name`, "\nValor: ", round(valor, 2), "%")
+  )
+) +
+  geom_col(fill = "forestgreen") +
+  labs(
+    title = paste("Top 10 Países con Mayor Valor Agregado (", ultimo_anio, ")", sep = ""),
+    x = "País",
+    y = "% del PIB"
+  ) +
+  coord_flip() + # Para que las barras queden horizontales y se lean bien los nombres
+  theme_minimal()
+
+# Lo convertimos a interactivo con plotly, usando el texto personalizado para el tooltip
+ggplotly(grafico_top10, tooltip = "text")
+```
+
+```{r}
+#| label: grafico-distribucion-mundial
+#| message: false
+#| warning: false
+
+plot_ly(
+  datos_actuales,
+  x = ~valor,
+  type = "histogram",
+  nbinsx = 25,
+  hovertemplate = paste(
+    "<b>Valor:</b> %{x:.2f}%<br>",
+    "<b>Frecuencia:</b> %{y}",
+    "<extra></extra>"
+  )
+) |>
+layout(
+  title = list(
+    text = paste("Distribución mundial (", ultimo_anio, ")", sep = "")
+  ),
+  xaxis = list(
+    title = "% del PIB"
+  ),
+  yaxis = list(
+    title = "Frecuencia (Número de países)"
+  )
+)
+```
+
+## Row {height=25%}
+
+### column {width=60%}
+
+```{r}
+#| label: grafico-evolucion-cr
+#| message: false
+#| warning: false
+
+plot_ly(
+  costa_rica,
+  x = ~anio,
+  y = ~valor,
+  type = "scatter",
+  mode = "lines+markers",
+  line = list(color = "darkgreen"),
+  marker = list(color = "darkgreen"),
+  hovertemplate = paste(
+    "<b>Año:</b> %{x}<br>",
+    "<b>Valor:</b> %{y:.2f}% del PIB",
+    "<extra></extra>"
+  )
+) |>
+layout(
+  title = list(
+    text = "Costa Rica: Evolución del Valor Agregado (% del PIB)"
+  ),
+  xaxis = list(
+    title = "Año"
+  ),
+  yaxis = list(
+    title = "% del PIB"
+  )
+)
+```
+
+### column (width=40%)
+
+```{r}
+#| label: tabla-datos-final
+#| message: false
+#| warning: false
+
+tabla <- datos_actuales |>
+  select(
+    País = `Country Name`,
+    Código = `Country Code`,
+    Indicador = valor
+  ) |>
+  arrange(desc(Indicador))
+
+datatable(
+  tabla,
+  rownames = FALSE,
+  filter = "top",
+  extensions = "Buttons",
+  options = list(
+    pageLength = 15,
+    scrollX = TRUE,
+    dom = "Bfrtip",
+    buttons = c(
+      "copy",
+      "csv",
+      "excel",
+      "print"
+    )
+  )
+)
+```
+
